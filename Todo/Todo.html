@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0 auto;
+            padding: 20px;
+            max-width: 500px;
+        }
+
+        ul{
+           /*list-style-type: none;*/
+            padding: 0;
+        }
+
+        li{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+padding: 10px;
+border-bottom: 1px solid #ccc;
+        }
+       .delete-button{
+            background-color: red;
+            color: whitesmoke;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            padding: 12px 23px;
+            margin-left: 25px;
+
+        }
+
+        input[type='text']{
+            width: 70%;
+            padding: 8px;
+            margin-right: 25px;
+                    }
+
+                    .add-btn{
+background-color: rgb(169, 217, 98);
+padding: 12px 30px;
+margin-left: 6.5px;
+border: none;
+border-radius: 7px;
+
+                    }
+    </style>
+</head>
+<body>
+        <input type="text" id="myinput" placeholder="enter somthing..">
+
+        <button id="mybtn" class="add-btn">Add</button>
+
+        <ul id="myul"></ul>
+
+    <script>
+   const myinput = document.getElementById('myinput');
+   const mybtn = document.getElementById('mybtn');
+   const myul  = document.getElementById('myul');
+
+   loadTodos();
+
+    mybtn.addEventListener('click',addToDo);
+    myinput.addEventListener('keypress', (e) => {
+        if(e.key === 'Enter'){{
+            addToDo();
+        }}
+    })
+
+
+    function addToDo(){
+      const text  = myinput.value.trim();
+      if (text === '') {
+        alert('plese enter todo')
+        return;
+      }
+
+      let li = document.createElement('li');
+      li.textContent = text;
+
+      let deleteBtn = document.createElement('button');
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.className = 'delete-button'
+      //deleteBtn.classList.add('delete-btn');
+      deleteBtn.addEventListener('click', () => {
+        li.remove();
+        saveTodos();
+      })
+
+      li.appendChild(deleteBtn);
+      myul.appendChild(li);
+
+      myinput.value = '';
+
+      saveTodos();
+    }
+
+    function saveTodos(){
+        const todos = [];
+        document.querySelectorAll('#myul li').forEach(li => {
+            todos.push(li.textContent.replace('Delete',''));
+        })
+        localStorage.setItem('todos', JSON.stringify(todos));
+    }
+
+    function loadTodos(){
+        const savedTodos = localStorage.getItem('todos');
+        if(savedTodos){
+            const todos = JSON.parse(savedTodos);
+            todos.forEach(todo => {
+                const li  = document.createElement('li')
+                li.textContent = todo;
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Delete';
+            deleteBtn.className = 'delete-button'
+            deleteBtn.classList.add('delete-btn');
+            deleteBtn.addEventListener('click', () => {
+                li.remove();
+                saveTodos();
+            });
+
+            li.appendChild(deleteBtn);
+            myul.appendChild(li);
+                 
+            })
+        
+        }
+    }
+</script>
+</body>
+</html>
